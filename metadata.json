@@ -1,0 +1,6 @@
+{
+  "name": "Twofold",
+  "description": "A tactile pass-and-play card game for couples featuring secret mind-match rounds, double-down predictions, and playful spark moments on a velvet parlor table.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

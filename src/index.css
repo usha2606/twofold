@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-felt-deep: #081d1a;
+  --color-felt: #0e2a26;
+  --color-felt-soft: #143833;
+  --color-ivory: #f8f4ec;
+  --color-ivory-muted: #ece5d8;
+  --color-ink: #1b2422;
+  --color-ink-muted: #52605d;
+  --color-brass: #d4a14a;
+  --color-brass-deep: #a97b2c;
+  --color-garnet: #be4646;
+  --color-sage: #25735c;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--color-felt-deep);
+    color: var(--color-ivory);
+    overflow-x: hidden;
+  }
+
+  button,
+  input {
+    font-family: inherit;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Tactile 3D Card Flip */
+.card-scene {
+  perspective: 1200px;
+}
+
+.card-flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-front {
+  transform: rotateY(180deg);
+}
+
+/* Smooth compositor-only animations */
+@keyframes deal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.02) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes reveal-banner {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes toast-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  15%, 80% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+}
+
+@keyframes shimmer-gold {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.animate-deal-in {
+  animation: deal-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pop-in {
+  animation: pop-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-reveal-banner {
+  animation: reveal-banner 240ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.animate-gentle-float {
+  animation: gentle-float 5.5s ease-in-out infinite;
+}
+
+.animate-toast-rise {
+  animation: toast-rise 1800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Linen card surface texture via layered subtle radial grain */
+.linen-card {
+  background-color: #f8f4ec;
+  background-image:
+    radial-gradient(rgba(27, 36, 34, 0.025) 1px, transparent 0),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.55) 0%, rgba(235, 227, 212, 0.32) 100%);
+  background-size: 16px 16px, 100% 100%;
+  box-shadow:
+    0 20px 44px -14px rgba(2, 10, 8, 0.7),
+    0 4px 12px -2px rgba(2, 10, 8, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.slot-shadow {
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.36),
+    0 1px 0 rgba(212, 161, 74, 0.14);
+}
+
+.brass-coin {
+  background: linear-gradient(145deg, #ecc574 0%, #c8943a 52%, #9a6c22 100%);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 244, 214, 0.75),
+    inset 0 -2px 4px rgba(70, 44, 8, 0.45);
+}
+
+.focus-brass:focus-visible {
+  outline: 2px solid #e6b863;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-flipper,
+  .animate-deal-in,
+  .animate-pop-in,
+  .animate-reveal-banner,
+  .animate-gentle-float,
+  .animate-toast-rise {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
